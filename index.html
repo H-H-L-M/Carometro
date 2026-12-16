@@ -1,56 +1,182 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CARÔMETRO</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb">
+    <meta name="description" content="Organize e imprima o carômetro da sua turma.">
+    <title>Carômetro — sua turma em um só lugar</title>
     <link rel="stylesheet" href="src/estilo.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="src/script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Carômetro, início">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>carômetro</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="privacy-note"><span class="privacy-dot" aria-hidden="true"></span>Salvo neste navegador</span>
+        <button class="button button-quiet" id="btnImportar" type="button">Importar backup</button>
+        <input id="arquivoBackup" class="visually-hidden" type="file" accept="application/json,.json">
+        <button class="button button-primary" id="btnExportar" type="button">Baixar backup</button>
+      </div>
+    </header>
 
-</head>
-<body>
-    <div class="menu">
-        <button id="salvarPDF" onclick="salvarPDF()">Salvar PDF</button>
-        <h4>CARÔMETRO</h4>
-        <span id="contadorAlunosSalvos">00</span>
-    </div>
-
-    <h2>CARÔMETRO</h2>
-
-    <div class="container">
-        <div class="select-container">
-            <select id="anoSelect">
-                <select id="anoSelect"></select>
-                <select id="periodoSelect">
-                    <option value="periodo">Período</option>
-                    <option value="ano">Ano</option>
-                </select>
-                <select id="turmaSelect"></select>
+    <main id="inicio" class="page-shell">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">Organização da turma, sem complicação</p>
+          <h1>Um rosto para<br><span>cada nome.</span></h1>
+          <p class="intro-copy">Monte o carômetro da sua sala, mantenha a lista atualizada e imprima quando precisar.</p>
         </div>
-       
-        <input type="text" id="alunoInput" placeholder="Nome do aluno...">
-        
-        <label for="fotoInput" class="file-label">
-            <span>Selecionar imagem</span>
-            <input type="file" id="fotoInput" class="input-file" style="display:none;">
-            <img src="src/img/Upload.png" alt="Selecione uma imagem"/>
-        </label>
+        <div class="intro-art" aria-hidden="true">
+          <span class="art-orbit orbit-one"></span>
+          <span class="art-orbit orbit-two"></span>
+          <span class="art-card card-back"><i></i><i></i><i></i></span>
+          <span class="art-card card-front"><b></b><i></i><i></i></span>
+          <span class="art-sparkle">✳</span>
+        </div>
+      </section>
 
-        <label class="image-preview01">
-            <img id="imagePreview" src="src/img/avatar.jpg"/>
-        </label>
-    
-        <button onclick="adicionarAluno()">Adicionar Aluno</button>
-        <div id="listaAlunos" class="alunos"></div>
-    </div>
+      <section class="workspace" aria-label="Gerenciar carômetro">
+        <section class="panel form-panel" aria-labelledby="formTitulo">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Novo cadastro</p>
+              <h2 id="formTitulo">Adicionar aluno</h2>
+            </div>
+            <span class="step-mark" aria-hidden="true">01</span>
+          </div>
 
-    
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" 
-        integrity="sha384-NWTHo/BYCBY359830LT/PAaQZKISS@SneQgAvhs113zBuBr9RevNg5IHCHAUQ/"
-        crossorigin="anonymous"></script>
-    <script src="src/script.js"></script>
-    
-</body>
+          <form id="formAluno" novalidate>
+            <div class="field">
+              <label for="alunoInput">Nome completo</label>
+              <input id="alunoInput" name="nome" type="text" maxlength="80" autocomplete="name" placeholder="Ex.: Ana Souza" required>
+            </div>
+
+            <fieldset class="class-fields">
+              <legend>Turma</legend>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="anoSelect">Ano</label>
+                  <select id="anoSelect" name="ano" required>
+                    <option value="1">1º ano</option>
+                    <option value="2">2º ano</option>
+                    <option value="3">3º ano</option>
+                    <option value="4">4º ano</option>
+                    <option value="5">5º ano</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="periodoSelect">Período</label>
+                  <select id="periodoSelect" name="periodo" required>
+                    <option value="Matutino">Matutino</option>
+                    <option value="Vespertino">Vespertino</option>
+                    <option value="Integral">Integral</option>
+                    <option value="Noturno">Noturno</option>
+                  </select>
+                </div>
+                <div class="field field-small">
+                  <label for="turmaSelect">Turma</label>
+                  <select id="turmaSelect" name="turma" required>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                    <option value="E">E</option>
+                    <option value="F">F</option>
+                    <option value="G">G</option>
+                    <option value="H">H</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="photo-row">
+              <div class="photo-preview-wrap">
+                <img id="imagePreview" src="src/img/avatar.jpg" alt="Prévia da foto do aluno">
+              </div>
+              <div class="photo-copy">
+                <label class="button button-photo" for="fotoInput">Escolher foto</label>
+                <input id="fotoInput" class="visually-hidden" type="file" accept="image/*">
+                <p>JPG ou PNG, até 10 MB.<br>A foto é opcional.</p>
+                <button class="text-button" id="btnLimparFoto" type="button" hidden>Remover foto</button>
+              </div>
+            </div>
+
+            <button class="button button-submit" type="submit"><span aria-hidden="true">＋</span> Adicionar à turma</button>
+          </form>
+          <p class="form-hint">Os dados ficam neste dispositivo. Baixe um backup para transferir ou guardar uma cópia.</p>
+        </section>
+
+        <section class="panel roster-panel" aria-labelledby="listaTitulo">
+          <div class="roster-heading">
+            <div>
+              <p class="eyebrow">Seu carômetro</p>
+              <h2 id="tituloTurma">1º ano · Turma A</h2>
+              <p class="roster-subtitle" id="subtituloTurma">Período matutino</p>
+            </div>
+            <div class="roster-count" aria-live="polite">
+              <strong id="contadorAlunosSalvos">0</strong>
+              <span id="rotuloContagem">alunos</span>
+            </div>
+          </div>
+
+          <div class="roster-tools">
+            <label class="search-box" for="buscaAluno">
+              <span aria-hidden="true">⌕</span>
+              <input id="buscaAluno" type="search" placeholder="Buscar por nome..." autocomplete="off">
+              <kbd>/</kbd>
+            </label>
+            <button class="button button-print" id="btnImprimir" type="button"><span aria-hidden="true">↗</span> Imprimir / PDF</button>
+          </div>
+
+          <div id="listaAlunos" class="students-grid" aria-live="polite"></div>
+          <div id="estadoVazio" class="empty-state">
+            <div class="empty-illustration" aria-hidden="true"><span>☺</span><i>✳</i></div>
+            <h3 id="emptyTitle">Sua turma começa aqui</h3>
+            <p id="emptyCopy">Adicione o primeiro aluno para montar o carômetro.</p>
+          </div>
+          <p class="roster-footnote" id="contagemBusca" hidden></p>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        <span>Carômetro <span aria-hidden="true">·</span> feito para facilitar o dia a dia da escola</span>
+        <span>Suas fotos ficam no seu dispositivo</span>
+      </footer>
+    </main>
+
+    <dialog id="dialogEditar" class="edit-dialog" aria-labelledby="editarTitulo">
+      <form id="formEditar" novalidate>
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">Atualizar cadastro</p>
+            <h2 id="editarTitulo">Editar aluno</h2>
+          </div>
+          <button class="icon-button" id="btnFecharDialogo" type="button" aria-label="Fechar">×</button>
+        </div>
+        <input id="editarId" type="hidden">
+        <div class="field">
+          <label for="editarNome">Nome completo</label>
+          <input id="editarNome" type="text" maxlength="80" required>
+        </div>
+        <div class="photo-row edit-photo-row">
+          <div class="photo-preview-wrap"><img id="editarPreview" src="src/img/avatar.jpg" alt="Prévia da foto atualizada"></div>
+          <div class="photo-copy">
+            <label class="button button-photo" for="editarFoto">Trocar foto</label>
+            <input id="editarFoto" class="visually-hidden" type="file" accept="image/*">
+            <button class="text-button" id="btnRemoverFotoEditada" type="button">Usar avatar padrão</button>
+          </div>
+        </div>
+        <div class="dialog-actions">
+          <button class="button button-quiet" id="btnCancelarEdicao" type="button">Cancelar</button>
+          <button class="button button-submit" type="submit">Salvar alterações</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
 </html>
-
