@@ -1,14 +1,14 @@
-# Carômetro
+# Carômetro escolar
 
 Carômetro é uma ferramenta simples para organizar visualmente os alunos de uma escola por ano, período e turma. Cada cadastro pode ter uma foto, facilitando a consulta e a identificação dos estudantes.
 
-## O que você pode fazer
+## Recursos
 
 - Cadastrar alunos por ano, período e turma.
 - Adicionar, trocar ou remover fotos. As imagens são otimizadas no próprio navegador.
 - Pesquisar alunos pelo nome, editar cadastros e remover registros.
 - Imprimir o carômetro ou salvar a impressão como PDF pelo navegador.
-- Exportar e importar um backup JSON para guardar ou transferir os cadastros.
+- Exportar e importar uma cópia de segurança no formato JSON para guardar ou transferir os cadastros.
 
 ## Como usar
 
